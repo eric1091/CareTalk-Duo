@@ -12,15 +12,16 @@ The prototype uses a joystick to select a request and a PC dashboard to manage i
 
 ## Repository layout
 
-- `firmware/CareTalk_Duo_Arduino/`: Arduino sketch
-- `dashboard/`: Python dashboard
+- `CareTalk_Duo_Arduino.ino`: Arduino sketch
+- `CareTalk_Dashboard.py`: Python dashboard
+- `requirements.txt`: Python dependencies
 
 ## Running the dashboard
 
 Install Python 3 with Tkinter, then run:
 
 ```sh
-python dashboard/CareTalk_Dashboard.py
+python CareTalk_Dashboard.py
 ```
 
 Demo mode does not require an Arduino. To connect hardware, install `pyserial`:
