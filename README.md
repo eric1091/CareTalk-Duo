@@ -1,36 +1,61 @@
 # CareTalk Duo
 
-An Arduino-based patient–nurse call system prototype developed as a three-person university hackathon project in November 2026.
+An Arduino-based patient–nurse call system developed as a three-person university hackathon project in November 2026.
 
-The prototype uses a joystick to select a request and a PC dashboard to manage its status. The patient receives feedback through LEDs and a buzzer. Communication is over USB serial at 115200 baud.
+The system allows patients to select requests using a joystick and receive feedback through LEDs and a buzzer. A Python dashboard allows nurses to monitor requests and update their status via USB serial communication.
+
+## Prototype
+
+![Hardware prototype](prototype.jpg)
+
+Arduino UNO, joystick, LEDs, buzzer, and breadboard.
+
+## Dashboard
+
+![Python dashboard](dashboard.png)
+
+Python/Tkinter monitoring dashboard in demo mode.
 
 ## Implementation
 
-- Arduino UNO: joystick ADC input, center calibration, exponential moving average (alpha = 0.30), hysteresis (170/105 ADC counts), and a 1.5-second hold to confirm a request.
-- Python/Tkinter: request monitoring, status updates, simulated input, ADC visualization, and CSV export.
-- Optional capacitive touch input; enable only when the module is connected. The optional matrix display is disabled by default and was not part of the demonstrated implementation.
+- Joystick input and ADC center calibration
+- Exponential moving average (EMA), alpha = 0.30
+- Hysteresis thresholds of 170 and 105 ADC counts
+- 1.5-second hold to confirm a request
+- Two-way USB serial communication at 115200 baud
+- Request monitoring, status updates, and CSV export
+
+## Technologies
+
+- Arduino UNO
+- C/C++
+- Python
+- Tkinter
+- PySerial
 
 ## Repository layout
 
-- `CareTalk_Duo_Arduino.ino`: Arduino sketch
-- `CareTalk_Dashboard.py`: Python dashboard
-- `requirements.txt`: Python dependencies
+- `CareTalk_Duo_Arduino.ino` — Arduino sketch
+- `CareTalk_Dashboard.py` — Python dashboard
+- `requirements.txt` — Python dependencies
 
-## Running the dashboard
+## Getting started
 
-Install Python 3 with Tkinter, then run:
+Install Python 3 with Tkinter and run:
 
-```sh
+```bash
 python CareTalk_Dashboard.py
 ```
 
-Demo mode does not require an Arduino. To connect hardware, install `pyserial`:
+Demo mode does not require an Arduino.
 
-```sh
+For hardware communication, install the required dependency:
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-Open the sketch in Arduino IDE, select Arduino UNO and the correct serial port, and upload. Close the Arduino serial monitor before connecting from the dashboard. Keep the joystick centered during startup calibration.
+Open the Arduino sketch in Arduino IDE, select Arduino UNO and the correct serial port, and upload the sketch. Close the Arduino serial monitor before connecting the dashboard. Keep the joystick centered during startup calibration.
 
 ## Wiring
 
@@ -38,12 +63,18 @@ Open the sketch in Arduino IDE, select Arduino UNO and the correct serial port, 
 | --- | --- |
 | Joystick X / Y | A0 / A1 |
 | Joystick switch | D2 |
-| Optional touch module | D3 |
-| Status LEDs | D5, D6, D7 (individual series resistors) |
-| Active buzzer module | D8 |
+| Optional touch sensor | D3 |
+| Status LEDs | D5, D6, D7 |
+| Active buzzer | D8 |
 
-Connect common ground and use appropriate power and component ratings.
+Use a common ground and appropriate series resistors for the LEDs.
+
+## Award
+
+Grand Prize — NEXT-U CREATIVE University Arduino Hackathon, November 2026.
 
 ## Project notes
 
-Grand Prize, NEXT-U CREATIVE university Arduino hackathon, November 2026. This is a team project, not a commercial or clinical system. The archived code is a prototype; it is not certified or intended for real medical emergencies. Demo statistics are simulated. No clinical validation is claimed.
+This was a three-person team project at Hoseo University. The optional matrix display was not part of the demonstrated implementation. The dashboard screenshot shows simulated data in demo mode.
+
+This project is an educational prototype and is not intended for clinical use or real medical emergencies.
